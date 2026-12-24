@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Oyun Sokağı</title>
-<meta name="claude:search" content="Oyun Sokağı: Türkçe 12 mini oyunluk mobil oyun koleksiyonu. Bir sokaktaki dükkânlara dokunup tıklama, bulmaca, kart, strateji, kelime ve beceri oyunları açılır; yıldız ve jeton toplanır. A Turkish arcade of 12 mini games on an illustrated shop street, playable by touch on a phone.">
+<meta name="claude:search" content="Oyun Sokağı: Türkçe 24 mini oyunluk mobil oyun koleksiyonu. Bir sokaktaki dükkânlara dokunup tıklama, bulmaca, kart, strateji, kelime, macera ve beceri oyunları açılır; yıldız ve jeton toplanır. A Turkish arcade of 24 mini games on an illustrated shop street, playable by touch on a phone.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="description" content="12 küçük oyun, tek sokak. İnternetsiz çalışır.">
+<meta name="description" content="24 küçük oyun, tek sokak. İnternetsiz çalışır.">
 <meta name="theme-color" content="#2b1d2a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -36,18 +36,10 @@
 <div class="rot">Telefonu dik tut</div>
 <script src="js/core.js"></script>
 <script src="js/art.js"></script>
-<script src="js/games/firin.js"></script>
-<script src="js/games/manav.js"></script>
-<script src="js/games/pisti.js"></script>
-<script src="js/games/kedi.js"></script>
-<script src="js/games/guvercin.js"></script>
-<script src="js/games/elektrik.js"></script>
-<script src="js/games/serbet.js"></script>
-<script src="js/games/cicek.js"></script>
-<script src="js/games/cini.js"></script>
-<script src="js/games/kat.js"></script>
-<script src="js/games/sahaf.js"></script>
-<script src="js/games/misket.js"></script>
-<script src="js/main.js"></script>
+<script src="js/list.js"></script>
+<script>
+/* oyun dosyaları listedeki sırayla, en son ana ekran */
+for(const y of[...OYUNLAR.map(o=>`js/games/${o.ad}.js`),'js/main.js']){const s=document.createElement('script');s.src=y;s.async=false;document.body.append(s)}
+</script>
 </body>
 </html>

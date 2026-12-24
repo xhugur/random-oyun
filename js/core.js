@@ -89,6 +89,12 @@ OS.open=id=>{const g=OS.games.find(x=>x.id===id);if(!g)return;OS.closeGame();
       el.addEventListener('pointermove',e=>{if(e.pointerId===id)move&&move(...pos(e))});
       const end=e=>{if(e.pointerId!==id)return;id=null;up&&up(...pos(e),e.type==='pointercancel')};
       el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)},
+    /* parmağın değdiği yerde beliren yön kolu */
+    stick(el,{tap}={}){const s={x:0,y:0,on:false,ox:0,oy:0,R:46};let t0,mv;ctx.pointer(el,{down(x,y){s.on=true;s.ox=x;s.oy=y;s.x=s.y=0;t0=performance.now();mv=0},
+      move(x,y){let dx=x-s.ox,dy=y-s.oy,d=Math.hypot(dx,dy);if(d>8)mv=1;if(d>s.R){s.ox=x-dx/d*s.R;s.oy=y-dy/d*s.R;dx=dx/d*s.R;dy=dy/d*s.R;d=s.R}s.x=d<7?0:dx/s.R;s.y=d<7?0:dy/s.R},
+      up(x,y,e,c){s.on=false;s.x=s.y=0;if(!c&&!mv&&performance.now()-t0<300&&tap)tap(x,y)}});
+      s.draw=k=>{if(!s.on)return;k.fillStyle='rgba(255,255,255,.16)';k.beginPath();k.arc(s.ox,s.oy,s.R+12,0,7);k.fill();k.fillStyle='rgba(255,255,255,.5)';k.beginPath();k.arc(s.ox+s.x*s.R,s.oy+s.y*s.R,22,0,7);k.fill()};return s},
+    css(t){stage.append(h('style',t))},
     fly(x,y,t,col){const e=h('div.fly',{style:`left:${x}px;top:${y}px;${col?'color:'+col:''}`},t);stage.append(e);setTimeout(()=>e.remove(),900)},
     sheet(kids,o={}){sheets++;const s=OS.sheet(kids,{...o,onclose(){sheets--;o.onclose&&o.onclose()}});s.el.style.setProperty('--c',g.c);return s},
     end({title,text,score,label,jeton=0,again='Tekrar oyna',next,snd='win'}){
