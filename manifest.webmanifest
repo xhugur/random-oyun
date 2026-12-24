@@ -1,7 +1,7 @@
 {
   "name": "Oyun Sokağı",
   "short_name": "Oyun Sokağı",
-  "description": "12 küçük oyun, tek sokak. İnternetsiz çalışır.",
+  "description": "24 küçük oyun, tek sokak. İnternetsiz çalışır.",
   "lang": "tr",
   "id": "./",
   "start_url": "./",

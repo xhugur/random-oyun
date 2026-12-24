@@ -22,4 +22,8 @@ const OYUNLAR=[
  {ad:'uzay',sokak:2},
  {ad:'olta',sokak:2},
  {ad:'dumtek',sokak:2},
+ {ad:'dedektif',sokak:2},
+ {ad:'simyaci',sokak:2},
+ {ad:'tas',sokak:2},
+ {ad:'isik',sokak:2},
 ];
