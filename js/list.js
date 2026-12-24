@@ -18,4 +18,8 @@ const OYUNLAR=[
  {ad:'dunku',sokak:2},
  {ad:'bekci',sokak:2},
  {ad:'kostebek',sokak:2},
+ {ad:'marti',sokak:2},
+ {ad:'uzay',sokak:2},
+ {ad:'olta',sokak:2},
+ {ad:'dumtek',sokak:2},
 ];

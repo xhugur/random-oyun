@@ -47,7 +47,7 @@ OS.audio=(()=>{let ac=null,out=null;
     win:()=>seq([523,659,784,1047,784,1047,1319],.09,'triangle',.5),lose:()=>seq([440,392,330,262],.14,'triangle',.4),
     coin:()=>seq([988,1319],.06,'square',.13),pour:()=>{for(let i=0;i<5;i++)tone(300+i*70,.07,'sine',.35,i*.05)},hit:()=>tone(1400,.05,'triangle',.4,0,700),
     boom:()=>tone(120,.35,'sawtooth',.4,0,40),card:()=>tone(900,.04,'triangle',.25,0,400),pop:()=>tone(420,.09,'sine',.5,0,840)};
-  return{init,tone,play:n=>F[n]&&F[n](),resume:()=>ac&&ac.state!=='running'&&ac.resume().catch(()=>{})}})();
+  return{init,tone,/* ritim oyunu için ses saati */clock:()=>ac&&ac.state==='running'?ac.currentTime:null,play:n=>F[n]&&F[n](),resume:()=>ac&&ac.state!=='running'&&ac.resume().catch(()=>{})}})();
 const sfx=n=>OS.audio.play(n);
 
 /* oyun kaydı */
@@ -94,6 +94,7 @@ OS.open=id=>{const g=OS.games.find(x=>x.id===id);if(!g)return;OS.closeGame();
       move(x,y){let dx=x-s.ox,dy=y-s.oy,d=Math.hypot(dx,dy);if(d>8)mv=1;if(d>s.R){s.ox=x-dx/d*s.R;s.oy=y-dy/d*s.R;dx=dx/d*s.R;dy=dy/d*s.R;d=s.R}s.x=d<7?0:dx/s.R;s.y=d<7?0:dy/s.R},
       up(x,y,e,c){s.on=false;s.x=s.y=0;if(!c&&!mv&&performance.now()-t0<300&&tap)tap(x,y)}});
       s.draw=k=>{if(!s.on)return;k.fillStyle='rgba(255,255,255,.16)';k.beginPath();k.arc(s.ox,s.oy,s.R+12,0,7);k.fill();k.fillStyle='rgba(255,255,255,.5)';k.beginPath();k.arc(s.ox+s.x*s.R,s.oy+s.y*s.R,22,0,7);k.fill()};return s},
+    key(fn){for(const n of['keydown','keyup']){addEventListener(n,fn);cleanup.push(()=>removeEventListener(n,fn))}},
     css(t){stage.append(h('style',t))},
     fly(x,y,t,col){const e=h('div.fly',{style:`left:${x}px;top:${y}px;${col?'color:'+col:''}`},t);stage.append(e);setTimeout(()=>e.remove(),900)},
     sheet(kids,o={}){sheets++;const s=OS.sheet(kids,{...o,onclose(){sheets--;o.onclose&&o.onclose()}});s.el.style.setProperty('--c',g.c);return s},
