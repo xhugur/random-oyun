@@ -1,6 +1,6 @@
 'use strict';
 /* Çevrimdışı çalışma. Bir dosya değişince SURUM'u artır, telefonlar bir sonraki açılışta yenisini alır. */
-const SURUM='oyunsokagi-5';
+const SURUM='oyunsokagi-6';
 importScripts('js/list.js');
 const DOSYALAR=['./','index.html','manifest.webmanifest','css/app.css','css/games.css','js/core.js','js/art.js','js/main.js',
  'js/list.js',...OYUNLAR.flatMap(dosyalar),

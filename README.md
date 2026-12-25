@@ -24,7 +24,7 @@ Oyna: https://xhugur.github.io/random-oyun/
 | Köstebek Madeni | Kazı | Süre yok, enerji var. Taşlar düşer ve itilir |
 | Martı Süzülüşü | Süzülme | Dalgalardan hız alıp fırtınadan kaçma |
 | Uzay Dolmuşu | Zamanlama | Yörüngeden yörüngeye yolcu taşıma |
-| Boğaz Oltası | Balık | Oltayı indir, topla, havada yakala |
+| Er Meydanı | Taktik savaş | 12 karakter, 34 kart, iki bey. Bilgisayara karşı ya da aynı telefonda iki kişi |
 | Düm Tek | Ritim | Türk usulleri: Sofyan, Aksak, Devr-i Hindî |
 | Dedektif Defteri | Polisiye | Üç hikâyeli gizem: mekân arama, sorgu, yalan çürütme. Yanında üretilen hızlı davalar |
 | Simyacı | Keşif | 112 yerli tarif, bilmeceli siparişler |
@@ -41,9 +41,13 @@ Derleme adımı yok, düz HTML, CSS ve JavaScript. Yerelde denemek için klasör
 - `js/list.js`: sokaktaki oyunların listesi. Bir oyunu çıkarmak için satırını sil, `SURUM`u artır.
 - `sw.js`: çevrimdışı önbellek. Dosya değiştirince `SURUM` değerini artır.
 
+### Er Meydanı
+
+`js/meydan/` içinde: `veri.js` karakterler, yetenekler, kartlar ve denge sayıları. `motor.js` ekrandan bağımsız kurallar. `yapay.js` bilgisayar oyuncusu. `cizim.js` çizimler. Ekran `js/games/meydan.js`. Kural motoru ayrı durduğu için oyun kendi başına bir projeye taşınabilir.
+
 ### Yeni gizem yazmak
 
-`js/gizem/` içinde her gizem bir dosya, `js/list.js` içinde dedektif satırındaki `ek` listesine eklenir. `kosk.js` örnek alınabilir.
+`js/gizem/` içinde her gizem bir dosya, `js/list.js` içinde dedektif satırındaki `ek` listesine `gizem/<dosya>` diye eklenir. `kosk.js` örnek alınabilir.
 
 - `kisiler`: `kart` kişi dosyası, `konu` sorular. Sorudaki `y` varsa söz yalandır: `k` onu çürüten kanıtlar, `c` ilk tepki, `a` gerçek, `id` gerçeğin kimliği. `need` soruyu o bilgiler bulununca açar.
 - `yerler`: `svg` mekân çizimi (360x260), `nok` dokunulan yerler. `e` varsa kanıttır, yoksa `t` yazısı çıkar.
