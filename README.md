@@ -26,7 +26,7 @@ Oyna: https://xhugur.github.io/random-oyun/
 | Uzay Dolmuşu | Zamanlama | Yörüngeden yörüngeye yolcu taşıma |
 | Boğaz Oltası | Balık | Oltayı indir, topla, havada yakala |
 | Düm Tek | Ritim | Türk usulleri: Sofyan, Aksak, Devr-i Hindî |
-| Dedektif Defteri | Mantık | Her dava anında üretilir, suçlu yalan söyler |
+| Dedektif Defteri | Polisiye | Üç hikâyeli gizem: mekân arama, sorgu, yalan çürütme. Yanında üretilen hızlı davalar |
 | Simyacı | Keşif | 112 yerli tarif, bilmeceli siparişler |
 | Kılık Değiştiren Taş | Satranç macerası | Yediğin taşa dönüşürsün |
 | Işık Ustası | Işık bulmacası | Gerçek ışık gibi karışan renkler, elde taşınan aynalar |
@@ -40,5 +40,14 @@ Derleme adımı yok, düz HTML, CSS ve JavaScript. Yerelde denemek için klasör
 - `js/games/`: her oyun bir dosya
 - `js/list.js`: sokaktaki oyunların listesi. Bir oyunu çıkarmak için satırını sil, `SURUM`u artır.
 - `sw.js`: çevrimdışı önbellek. Dosya değiştirince `SURUM` değerini artır.
+
+### Yeni gizem yazmak
+
+`js/gizem/` içinde her gizem bir dosya, `js/list.js` içinde dedektif satırındaki `ek` listesine eklenir. `kosk.js` örnek alınabilir.
+
+- `kisiler`: `kart` kişi dosyası, `konu` sorular. Sorudaki `y` varsa söz yalandır: `k` onu çürüten kanıtlar, `c` ilk tepki, `a` gerçek, `id` gerçeğin kimliği. `need` soruyu o bilgiler bulununca açar.
+- `yerler`: `svg` mekân çizimi (360x260), `nok` dokunulan yerler. `e` varsa kanıttır, yoksa `t` yazısı çıkar.
+- `ipucu`: kanıt adı ve açıklaması. Çizimi `js/gizem/cizim.js` içindeki `GIZEM.esya`.
+- `akis` olay akışı, `son` ve `kanit` çözüm soruları, `bitis` son sayfalar, `yalan` her yalanın sebebi.
 
 Yazı tipleri: Paytone One ve Figtree (SIL Open Font License 1.1).

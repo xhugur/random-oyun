@@ -39,7 +39,7 @@
 <script src="js/list.js"></script>
 <script>
 /* oyun dosyaları listedeki sırayla, en son ana ekran */
-for(const y of[...OYUNLAR.map(o=>`js/games/${o.ad}.js`),'js/main.js']){const s=document.createElement('script');s.src=y;s.async=false;document.body.append(s)}
+for(const y of[...OYUNLAR.flatMap(dosyalar),'js/main.js']){const s=document.createElement('script');s.src=y;s.async=false;document.body.append(s)}
 </script>
 </body>
 </html>
